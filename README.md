@@ -1,152 +1,186 @@
-# Cemu Mouse & Keyboard Controls (QWERTY & Beginner-Friendly Edition)
+# Breath of the Wild on Cemu: Mouse & Keyboard Controls
 
-Play **The Legend of Zelda: Breath of the Wild** on **Cemu** using only a **QWERTY keyboard and mouse**—with responsive camera movement, quick-select gear hotkeys, automatic cursor hiding, and an `F1` unlock toggle—without needing vJoy or a physical controller.
+Play **The Legend of Zelda: Breath of the Wild** on **Cemu** with a **mouse and a QWERTY keyboard**: mouse camera, sword on left click, bow on right click, and scroll-wheel weapon switching. No controller or vJoy needed.
 
----
-
-## Why This Is Its Own Repo (Not a Fork)
-
-This project started as a fork of [gameanimeking-coder/CemuMouseKeyboardControlsEN](https://github.com/gameanimeking-coder/CemuMouseKeyboardControlsEN) (itself an English/QWERTY version of [gamersalpha/CemuMouseKeyboardControls](https://github.com/gamersalpha/CemuMouseKeyboardControls)). While tuning it to play properly with a mouse and keyboard, the script was rewritten so much that it no longer made sense as a fork:
-
-* **The controls were redesigned around mouse + keyboard** instead of copying the Wii U GamePad one button at a time: separate **melee** and **bow** modes (`X`), right click to lock on or aim, left click to attack or shoot, a **menu mode** where the mouse buttons and scroll wheel switch tabs and categories, and **scroll-wheel quick-select** for weapons, bows, arrows and runes.
-* **Bugs in the original setup were fixed:** random crouching (camera key also mapped to crouch), the bow cancelling itself (the script reacted to its own `1`/`2` key presses), `Q` quitting Cemu (the script held `Ctrl`, so Cemu saw Ctrl+Q), and an invisible or flickering mouse pointer across Windows after the script ended.
-* **Cemu stability:** the cursor handling that preceded a Cemu crash (reloading every system cursor on each focus change) was removed, and the script now ignores Cemu's settings windows.
-
-Almost none of the original script and README is left unchanged, so this edition lives in its own repo. Credit for the hook-free polling approach goes to the original projects (see **Credits**).
+**New here?** Do the [Setup](#setup-5-minutes) once, then keep the [Controls Cheat Sheet](#controls-cheat-sheet) open next to the game until the keys become muscle memory.
 
 ---
 
-## Features & Improvements
+## Controls Cheat Sheet
 
-* **Standard QWERTY (`WASD`) Layout:** Pre-configured for `W`, `A`, `S`, `D` movement right out of the box.
-* **Melee & Bow Modes (`X` to switch):**
-  * **Melee mode:** **Right Click (Hold)** locks on and raises your shield, **Left Click** attacks (hold to charge a spin attack).
-  * **Bow mode:** **Right Click (Hold)** aims, **Left Click** shoots (hold to keep the arrow drawn, release to fire). Let go of right click without shooting to lower the bow.
-  * There is no on-screen indicator: the mode only changes when you press `X`. If right click does the wrong thing, press `X` once.
-* **`1` / `2` / `3` / `4` Quick-Select Keys** right above `WASD`, with the **scroll wheel** stepping through the list while you hold `1`, `2` or `3`. In bow mode, `1` and `2` aim for you and open the **Bow** and **Arrow** lists.
-* **Menu Mode:** After opening the menu with `F` or the map with `Tab`, **Left / Right Click** switch to the previous / next tab and the **scroll wheel** moves between categories (weapons, bows, shields, armor...). `W/A/S/D` still move between slots.
-* **`F1` Cursor Lock / Unlock Toggle:** Press `F1` at any time inside Cemu to unlock your mouse cursor and bring back the visible pointer for clicking Cemu's top menus.
-* **Auto-Hide Cursor:** Automatically hides the Windows arrow while playing so it doesn't sit in the middle of your screen in windowed or fullscreen mode.
-* **Game Window Only:** The script only acts while Cemu's game window is in front, so Cemu's own menus and dialogs (Input settings, Graphic packs, game list) are left alone.
-* **Hook-Free:** Reads keys and mouse buttons by polling (60Hz) and the scroll wheel through Windows Raw Input, instead of global keyboard/mouse hooks, which crashed Cemu in older scripts.
-* **No Cemu Shortcut Clashes:** The script never holds `Ctrl` or `Alt` (holding `Ctrl` while pressing `Q` used to send Cemu's Ctrl+Q *Quit*), and the keys it sends to Cemu (`K`, `J`, `L`, ...) are never keys it also reads.
+Your left hand stays on **`W` `A` `S` `D`**; everything important is within reach of it. Your right hand is on the mouse.
+
+### The 2 things to know first
+
+1. **The mouse buttons change job with `X`.** The game starts in **Sword mode**. Press **`X`** to switch to **Bow mode**, and **`X`** again to go back. Nothing appears on screen when you switch: if right click does the wrong thing, you are in the other mode, so press `X` once.
+2. **`F1` frees your mouse** so you can click Cemu's own menu bar (File, Options...). Press **`F1`** again to go back to playing.
+
+### Moving around
+
+| Key | What it does | Tip |
+| :--- | :--- | :--- |
+| **`W` `A` `S` `D`** | Walk / run | |
+| **Move the mouse** | Turn the camera | Too slow? See [Setup step 4](#4-make-the-camera-faster-in-game) |
+| **`Space`** | Jump | Press again in the air to **open the paraglider** |
+| **`Left Shift`** (hold) | Sprint | Uses stamina (the green wheel) |
+| **`V`** | Crouch / sneak | Press again to stand up |
+| **`E`** | Talk, pick up, open, interact | Whatever the on-screen **A** prompt says |
+| **`Q`** (tap) | **Center the camera** behind Link | If an enemy is close, it locks on instead |
+| **`Z`** | Look through the Sheikah Scope (binoculars) | `PgUp` / `PgDn` zoom |
+| **`4`** | Whistle (call your horse) | |
+
+### Fighting with a sword: Sword mode (default)
+
+| Input | What it does | Tip |
+| :--- | :--- | :--- |
+| **Left click** | Attack | Click repeatedly for a combo |
+| **Left click** (hold, then let go) | Charged **spin attack** | |
+| **Right click** (hold) | **Lock on** to an enemy and **raise your shield** | `Q` does the same |
+| **Right click** (hold) + **`E`** just before a hit | **Parry** (reflect the attack) | Needs a shield |
+| **Right click** (hold) + **`Space`** + direction | **Dodge**: backflip (`S`) or side hop (`A` / `D`) | Perfect dodge = flurry rush |
+| **`R`** (hold, then let go) | Throw your weapon | |
+| **Middle click** | Use your current rune (bombs, magnesis...) | Change rune with `3` |
+
+### Shooting a bow: Bow mode (press `X`)
+
+| Input | What it does | Tip |
+| :--- | :--- | :--- |
+| **Right click** (hold) | Take out the bow and **aim** | Move the mouse to aim |
+| **Left click** (while aiming) | **Shoot** when you let go of the left button | Hold left to keep the arrow drawn |
+| Keep holding **right click** after a shot | The next arrow is ready automatically | |
+| Let go of **right click** without shooting | Lower the bow, no arrow wasted | |
+| **Left click** (not aiming) | Sword attack, as in Sword mode | Quick way to switch from bow to sword |
+| Aim while jumping or gliding | Slow motion aiming | |
+
+### Changing weapons, shields, arrows and runes (quick-select)
+
+Hold the number key, pick with the **scroll wheel** (or by moving the mouse), then let go of the key to equip.
+
+| Key (hold) | Sword mode | Bow mode |
+| :--- | :--- | :--- |
+| **`1`** + scroll | Choose a **weapon** | Choose a **bow** |
+| **`2`** + scroll | Choose a **shield** | Choose an **arrow type** (fire, ice...) |
+| **`3`** + scroll | Choose a **rune** | Choose a **rune** |
+| **`4`** (tap) | Whistle | Whistle |
+
+* **Scroll up** = previous item, **scroll down** = next item.
+* *Breath of the Wild* only lists bows and arrows while you are aiming. In Bow mode, `1` and `2` aim for you so the list opens.
+* If `2` or `3` show nothing, you don't have any shields or runes yet.
+
+### Menus and map
+
+| Input | What it does |
+| :--- | :--- |
+| **`F`** | Open / close the **inventory** (gear, food, materials, system) |
+| **`Tab`** | Open / close the **map** (Sheikah Slate) |
+| **Left click** / **Right click** | Previous / next **page** (Adventure Log, Inventory, System) |
+| **Scroll wheel** | Previous / next **category** (weapons, bows, shields, armor, materials, food, key items) |
+| **`W` `A` `S` `D`** | Move between item slots |
+| **`E`** | Select / use / equip (for example: pick a food, then **Eat**) |
+| **`Left Shift`** | Back / close the menu |
+| **Move the mouse** | Turn Link around in the inventory |
+
+### Script keys
+
+| Key | What it does |
+| :--- | :--- |
+| **`X`** | Switch **Sword mode** / **Bow mode** |
+| **`F1`** | Free the mouse for Cemu's menu bar / go back to playing |
 
 ---
 
-## Step-by-Step Setup Guide
+## How do I...?
 
-### Step 1: Install AutoHotkey v2
-1. Download and install **AutoHotkey v2** from [autohotkey.com](https://www.autohotkey.com/download/). *(Make sure it is **v2.0+**, not v1.1).*
+* **...switch from sword to bow?** Press `X`, then hold right click to aim and use left click to shoot. Press `X` again for the sword.
+* **...pick a different arrow (fire, ice, bomb)?** In Bow mode, hold `2` and scroll, then let go of `2`.
+* **...change my sword or bow?** Hold `1` and scroll (Sword mode = weapons, Bow mode = bows).
+* **...use a rune (bomb, magnesis, stasis, cryonis)?** Hold `3` and scroll to pick one, then middle click to use it.
+* **...eat food to heal?** Press `F`, scroll to the food category, move to the food with `W` `A` `S` `D`, press `E`, choose **Eat**.
+* **...fix the camera after spinning around?** Tap `Q` (or right click in Sword mode) with no enemy nearby.
+* **...glide?** Jump with `Space`, then press `Space` again in the air.
+* **...call my horse?** Tap `4`.
+* **...click Cemu's menus (File, Options)?** Press `F1`, click what you need, press `F1` again.
 
-### Step 2: Load the Controller Profile in Cemu
-1. Find Cemu's **`controllerProfiles`** folder:
-   * Standard install: `%APPDATA%\Cemu\controllerProfiles` (paste this into the File Explorer address bar).
+---
+
+## Setup (5 minutes)
+
+### 1. Install AutoHotkey v2
+Download and install **AutoHotkey v2** from [autohotkey.com](https://www.autohotkey.com/download/). It must be **v2.0 or newer**, not v1.1.
+
+### 2. Add the controller profile to Cemu
+1. Open Cemu's **`controllerProfiles`** folder:
+   * Normal install: paste `%APPDATA%\Cemu\controllerProfiles` into the File Explorer address bar and press Enter.
    * Portable install: the `portable\controllerProfiles` folder next to `Cemu.exe`.
 2. Copy **`BotW_QWERTY_MouseKeyboard.xml`** into that folder.
-3. *(The script ignores Cemu's settings windows, so it is fine if it is already running.)*
-4. Open **Cemu** and go to **Options > Input settings** in the top menu bar.
-5. Under **Controller 1**, set:
-   * **Emulated controller:** `Wii U GamePad`
-   * **Controller:** `Keyboard [Keyboard]`
-6. Open the **Profile** dropdown at the top, select **`BotW_QWERTY_MouseKeyboard`**, and click **Load**.
-7. Close the Input settings window.
+3. In Cemu, open **Options > Input settings**.
+4. Under **Controller 1**, set **Emulated controller** to `Wii U GamePad` and **Controller** to `Keyboard [Keyboard]`.
+5. In the **Profile** dropdown at the top, pick **`BotW_QWERTY_MouseKeyboard`** and click **Load**.
+6. Close the Input settings window. Cemu remembers this, so you only do it once.
 
-### Step 3: Launch the Game & Activate the Script
-1. Launch **The Legend of Zelda: Breath of the Wild** in Cemu.
-2. Press **`Alt + Tab`** (or the **Windows key**) to switch back to your folder.
-3. Double-click **`MouseToKey_Cemu_QWERTY.ahk`** to start the script.
-4. Click back into the Cemu game window. Your cursor will lock and disappear automatically so you can look around with your mouse.
+### 3. Start the game and the script
+1. Start **Breath of the Wild** in Cemu.
+2. Double-click **`MouseToKey_Cemu_QWERTY.ahk`**. A green **H** icon appears in the Windows tray (bottom right, near the clock).
+3. Click into the game window. The mouse pointer disappears and the mouse now turns the camera.
 
-### Step 4: Increase In-Game Camera Speed
-Because Cemu's keyboard controller profile translates mouse movement into digital stick inputs, camera turning speed is controlled directly inside the game:
-1. In-game, press **`F`** to open your menu.
-2. Go to **System > Options**.
-3. Set **Camera Sensitivity** to **Fast** or **Very Fast**.
+You can start the script before or after Cemu. It only does something while the game window is in front, and leaves Cemu's settings windows alone.
 
----
+### 4. Make the camera faster (in game)
+Camera speed is set inside the game, not in the script:
+1. Press **`F`**, then right click until you reach **System**.
+2. Open **Options** and set **Camera Sensitivity** to **Fast** or **Very Fast**.
 
-## Complete Control Layout
-
-### Mouse & Camera Controls
-| Input | GamePad Equivalent | In-Game Action |
-| :--- | :--- | :--- |
-| **Mouse Move** | Right Stick | Rotate camera & move through quick-select menus |
-| **Left Click** (melee mode) | `Y` Button | Attack (hold to charge a spin attack) |
-| **Right Click (Hold)** (melee mode) | `ZL` Trigger | Lock on / raise shield |
-| **Right Click (Hold)** (bow mode) | `ZR` Trigger | Draw & aim bow (let go without shooting = lower the bow) |
-| **Left Click** (bow mode, while aiming) | `ZR` release | Hold to keep the arrow drawn, release to shoot |
-| **Left / Right Click** (in menus) | `L` / `R` Bumper | Previous / next tab |
-| **Middle Click** | `L` Bumper | Use Sheikah Slate rune (Magnesis, Bombs, etc.) |
-| **Scroll Wheel** (holding `1`/`2`/`3`) | Right Stick left/right | Previous / next item in the quick-select list |
-| **Scroll Wheel** (in menus) | Right Stick left/right | Previous (up) / next (down) category, e.g. weapons → bows → shields → armor |
-| **`F1` Key** | *Script Toggle* | **Lock / Unlock mouse cursor** for Cemu menus |
-
-> Behind the scenes the script sends **`K`** (ZR), **`J`** (L) and **`Q`** (ZL) for the mouse buttons. They are kept away from `1`–`4` so the bow and runes don't also trigger quick-select.
-
-### Keyboard Controls (QWERTY)
-| Key | GamePad Equivalent | In-Game Action |
-| :--- | :--- | :--- |
-| **`W` / `A` / `S` / `D`** | Left Stick | Move Link |
-| **`Space`** | `X` Button | Jump / Open Paraglider |
-| **`Left Shift`** | `B` Button | Sprint / Put away weapon / Cancel in menus |
-| **`E`** | `A` Button | Interact / Pick up / Talk / Confirm in menus |
-| **`X`** | *Script Toggle* | Switch **melee mode** / **bow mode** |
-| **`Q`** | `ZL` Trigger | Lock on / raise shield (same as right click in melee mode) |
-| **`R`** | `R` Bumper | Throw weapon |
-| **`1` (Hold + Mouse or Scroll)** | D-Pad Right | Quick-select **Melee Weapons** (bow mode: **Bows**) |
-| **`2` (Hold + Mouse or Scroll)** | D-Pad Left | Quick-select **Shields** (bow mode: **Arrow Types**) |
-| **`3` (Hold + Mouse or Scroll)** | D-Pad Up | Quick-select **Sheikah Slate Runes** |
-| **`4`** | D-Pad Down | **Whistle** / Call horse |
-| **`F`** | `+` (Plus) | Open Inventory & System menu |
-| **`Tab`** | `-` (Minus) | Open / Close Sheikah Slate Map |
-| **`V`** | Left Stick Click | Crouch / Sneak |
-| **`Z`** | Right Stick Click | Sheikah Scope / Binoculars |
-| **`PgUp` / `PgDn`** | D-Pad Up / Down | Zoom in / out with Sheikah Slate scope |
-
-> *Breath of the Wild* only lists bows and arrow types while you are aiming, which is why `1`/`2` aim for you in bow mode. If `2` or `3` show nothing, you have no shields or runes yet.
-
---- | :--- | :--- |
-| **`W` / `A` / `S` / `D`** | Left Stick | Move Link |
-| **`Space`** | `X` Button | Jump / Open Paraglider |
-| **`Left Shift`** | `B` Button | Sprint / Put away weapon / Cancel in menus |
-| **`E`** | `A` Button | Interact / Pick up / Talk / Confirm in menus |
-| **`Q`** | `ZL` Trigger | Raise shield / Target lock-on |
-| **`R`** | `R` Bumper | Throw weapon |
-| **`1` (Hold + Move Mouse)** | D-Pad Right | Quick-select **Melee Weapons** (or **Bows** while aiming) |
-| **`2` (Hold + Move Mouse)** | D-Pad Left | Quick-select **Shields** (or **Arrow Types** while aiming) |
-| **`3` (Hold + Move Mouse)** | D-Pad Up | Quick-select **Sheikah Slate Runes** |
-| **`4`** | D-Pad Down | **Whistle** / Call horse |
-| **`F`** | `+` (Plus) | Open Inventory & System menu |
-| **`Tab`** | `-` (Minus) | Open / Close Sheikah Slate Map |
-| **`V`** | Left Stick Click | Crouch / Sneak |
-| **`PgUp` / `PgDn`** | D-Pad Up / Down | Zoom in / out with Sheikah Slate scope |
+### Closing the script
+Right-click the green **H** in the tray and choose **Exit**. Don't end it from Task Manager: that can leave your mouse pointer invisible (see Troubleshooting).
 
 ---
 
 ## Troubleshooting
 
-* **How do I click Cemu's top menu bar (`File`, `Options`, etc.)?**
-  Press **`F1`** once. Your mouse cursor will unlock and reappear so you can use menus normally. Press **`F1`** again when you return to the game.
-* **How do I navigate Breath of the Wild's inventory and map?**
-  *Breath of the Wild* does not support a mouse cursor inside its inventory or map screens. Use **`W/A/S/D`** (or the **Arrow keys**) to highlight items, **`E`** to select, and **`Left Shift`** to go back.
-* **Left/right click switch tabs in the game / attack in a menu.**
-  The script tracks menus by the keys that open and close them (`F`, `Tab`, `Shift`). If it gets out of step, press `Shift`: it closes any open game menu and resets the script to game mode.
-* **How do I close the script?**
-  Right-click the green **`H`** (AutoHotkey) icon in your Windows system tray (bottom-right near the clock) and select **Exit**. This restores your mouse pointer.
-* **My mouse pointer is invisible or flickers outside the game.**
-  This happens if the script was ended from Task Manager or crashed while the pointer was hidden. Start the script again (it repairs the pointer on startup) and exit it from the tray icon, or go to **Settings > Accessibility > Mouse pointer and touch**, change the pointer style and change it back.
+* **Right click does the wrong thing (lock-on instead of aiming, or the other way).**
+  You are in the other mode. Press `X` once.
+* **Left / right click switch pages during play, or attack inside a menu.**
+  The script tracks menus by the keys that open and close them (`F`, `Tab`, `Shift`). Press `Left Shift` once: it closes any open menu and puts the script back in game mode.
+* **The mouse turns the camera but I can't click Cemu's menu bar.**
+  Press `F1` to free the mouse, and `F1` again to go back to playing.
+* **My mouse pointer is invisible or flickers in Windows after playing.**
+  The script was ended from Task Manager or crashed while the pointer was hidden. Start the script again (it fixes the pointer when it starts) and close it from the tray icon. Or open **Settings > Accessibility > Mouse pointer and touch**, change the pointer style and change it back.
+* **Nothing happens when I press keys or move the mouse.**
+  Check the green **H** is in the tray (the script is running), and that you loaded the **`BotW_QWERTY_MouseKeyboard`** profile in Cemu (Setup step 2).
+* **Holding `1`, `2` or `3` shows an empty list.**
+  You don't have items of that type yet (shields, runes), or for bows and arrows, you are in Sword mode: press `X`.
 
 ---
 
-## Files Included
+## Files
 
-* **`BotW_QWERTY_MouseKeyboard.xml`** — Pre-configured QWERTY keyboard profile for Cemu (place inside `Cemu/controllerProfiles/`).
-* **`MouseToKey_Cemu_QWERTY.ahk`** — AutoHotkey v2 script: mouse camera, melee/bow modes, menu mode, scroll-wheel quick-select, `F1` toggle and auto-hide cursor.
-* **`README.md`** — Setup and control reference guide.
+* **`MouseToKey_Cemu_QWERTY.ahk`**: the AutoHotkey v2 script (mouse camera, Sword / Bow modes, menu controls, scroll-wheel quick-select, `F1` mouse toggle, pointer hiding).
+* **`BotW_QWERTY_MouseKeyboard.xml`**: the Cemu controller profile the script is made for.
+* **`README.md`**: this guide.
+
+<details>
+<summary><b>For tinkerers: how the script works</b></summary>
+
+* Cemu sees a Wii U GamePad driven by keys. The profile maps those keys; the script turns the mouse into right-stick key presses and handles the mouse buttons.
+* Behind the scenes the mouse buttons send **`K`** (ZR, bow), **`J`** (L, rune / previous page), **`Q`** (ZL, lock-on), **`L`** (Y, attack) and **`R`** (next page). You never press these yourself. None of them are keys the script also reads, so they can't trigger each other.
+* **Hook-free:** keys and buttons are read by polling about 60 times a second, and the scroll wheel through Windows Raw Input only while you hold `1`/`2`/`3` or a menu is open. No global keyboard or mouse hooks, which crashed Cemu in older scripts.
+* The script never holds `Ctrl` or `Alt`. Holding `Ctrl` while `Q` repeated used to send Cemu **Ctrl+Q (Quit)**.
+* Only the standard arrow pointer is hidden, and it is restored from your cursor file when you leave the game or close the script.
+* Settings at the top of the script: `r`, `k`, `nnp`, `threshold` (camera feel), `wheelTapMs` / `wheelGapMs` (scroll step timing), `logEnabled` (writes `input-log.txt` for troubleshooting).
+
+</details>
 
 ---
+
+## Why This Is Its Own Repo (Not a Fork)
+
+This started as a fork of [gameanimeking-coder/CemuMouseKeyboardControlsEN](https://github.com/gameanimeking-coder/CemuMouseKeyboardControlsEN), an English/QWERTY version of [gamersalpha/CemuMouseKeyboardControls](https://github.com/gamersalpha/CemuMouseKeyboardControls). While tuning it to play properly with a mouse and keyboard, the script was rewritten so much that it no longer made sense as a fork:
+
+* **Controls redesigned for mouse and keyboard** instead of copying the Wii U GamePad one button at a time: Sword and Bow modes, mouse buttons and scroll wheel in menus, scroll-wheel quick-select.
+* **Bugs fixed:** random crouching (a camera key was also crouch), the bow cancelling itself (the script reacted to its own `1`/`2` presses), `Q` quitting Cemu (Ctrl+Q), and an invisible mouse pointer after the script ended.
+* **Cemu stability:** removed the cursor handling that preceded a Cemu crash (reloading every system cursor on each focus change), and the script now ignores Cemu's settings windows.
 
 ## Credits
 
-* Based on the hook-free AutoHotkey v2 polling architecture from [gamersalpha/CemuMouseKeyboardControls](https://github.com/gamersalpha/CemuMouseKeyboardControls).
-* QWERTY layout, melee/bow and menu modes, scroll-wheel quick-select, and the cursor and Cemu-quit fixes added in this edition.
+* Hook-free AutoHotkey v2 polling approach from [gamersalpha/CemuMouseKeyboardControls](https://github.com/gamersalpha/CemuMouseKeyboardControls).
+* QWERTY layout, Sword / Bow and menu modes, scroll-wheel quick-select, and the pointer and Cemu-quit fixes added in this edition.
